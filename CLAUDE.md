@@ -127,3 +127,26 @@ Covers: incidents + sessions + memory.
 - `/close-squad <name>` — update STATE + propagate L1
 - `/hive-setup` — first-time onboarding (personalize all squads)
 - `/status` — aggregate L1 from all active squads
+
+<!-- ponte-especialista:inicio -->
+## Planejamento (especialista de projetos)
+
+Especialista: /mnt/c/Users/emers/Desktop/Projetos Cursor/Planejamento e Projetos
+Plano deste projeto: projetos/plataforma-saas.json. A fonte é a VPS: tela em https://planejamento.ugykfn.easypanel.host (login em .env.vps, na pasta do especialista). A pasta projetos/ do especialista é só um espelho; o .html é gerado, nunca editar
+Artefato: não usado (a fonte é a VPS, acima)
+
+### Quando usar
+Planejar, replanejar, registrar progresso, revisar prazos e riscos, ou quando eu perguntar "em que etapa estou?".
+
+### Como proceder
+1. Leia CLAUDE.md e skills/projeto.md na pasta do especialista e siga o fluxo de lá.
+2. Antes de qualquer trabalho no plano, na pasta do especialista rode `bash _core/vps.sh pull` para trazer a versão da VPS. Não use o `proj/ops` do artefato: o artefato não é mais usado.
+3. Para registrar progresso: depois do pull, ajuste "progress" em projetos/plataforma-saas.json, rode `bash _core/vps.sh push plataforma-saas` (vale na hora na tela) e responda com etapa atual, próximo passo e risco principal. Nunca edite o JSON sem o pull antes: a VPS manda.
+4. Só use `--baseline --force` se eu pedir para substituir o plano original.
+5. Ao encerrar o projeto, registre as lições em memory/ do especialista.
+
+### Limites
+- Não copie arquivos do especialista para este repositório.
+- Não grave segredos nos planos.
+- Este repositório mantém os squads e as regras dele; o especialista cuida só do plano (WBS, prazos, caminho crítico, progresso).
+<!-- ponte-especialista:fim -->
